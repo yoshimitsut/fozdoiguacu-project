@@ -1,46 +1,25 @@
-import './globals.css';
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
 
-export const metadata = {
-  title: 'Foz do Iguaçu - Turismo | Cataratas, Parque das Aves, Itaipu',
-  description: 'Descubra Foz do Iguaçu: Cataratas do Iguaçu, Parque das Aves, Usina de Itaipu, Marco das Três Fronteiras. Guia completo de turismo com dicas, passeios e roteiros.',
-  keywords: 'Foz do Iguaçu, turismo Foz do Iguaçu, Cataratas do Iguaçu, Parque das Aves, Itaipu, passeios Foz, viagem Foz, turismo Paraná',
-  authors: [{ name: 'Foz do Iguaçu Turismo' }],
-  openGraph: {
-    title: 'Foz do Iguaçu - Turismo',
-    description: 'Guia completo de turismo em Foz do Iguaçu',
-    url: 'https://seuprojeto.vercel.app',
-    siteName: 'Foz do Iguaçu - Turismo',
-    images: [
-      {
-        url: '/images/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Cataratas do Iguaçu',
-      },
-    ],
-    locale: 'pt_BR',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Foz do Iguaçu - Turismo',
-    description: 'Guia completo de turismo em Foz do Iguaçu',
-    images: ['/images/og-image.jpg'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  title: 'Foz do Iguaçu - Turismo',
+  description: 'Descubra as maravilhas de Foz do Iguaçu, das Cataratas ao Marco das Três Fronteiras',
+  keywords: 'Foz do Iguaçu, turismo, cataratas, itaipu, parque das aves',
+  authors: [{ name: 'Turismo Foz' }],
+  viewport: 'width=device-width, initial-scale=1',
+}
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode;
+  children: React.ReactNode
 }) {
   return (
-    <html lang="pt-br">
-      <body>{children}</body>
+    <html lang="pt-BR">
+      <body className={inter.className}>{children}</body>
     </html>
-  );
+  )
 }
